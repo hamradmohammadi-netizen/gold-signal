@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سیگنال طلا">
+<link rel="manifest" href="manifest.json"><title>سیگنال طلا</title>
+<style>
+:root{--bg:#fafafa;--card:#fff;--tx:#1a1a1a;--mu:#6b6b6b;--up:#1a8a4a;--dn:#c8352b;--ne:#8a8a8a;--bd:#e5e5e5}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--tx:#f0f0f0;--mu:#9a9a9a;--up:#3ddc84;--dn:#ff6b61;--ne:#aaa;--bd:#2c2c2c}}
+:root{color-scheme:light dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,Tahoma,sans-serif;padding:16px;max-width:560px;margin-inline:auto}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+h2{margin:0 0 8px;font-size:15px;color:var(--mu);font-weight:500}
+.sig{font-size:34px;font-weight:700}.sc{color:var(--mu);font-size:14px}
+.r{padding:8px 0;border-top:1px solid var(--bd);font-size:14px}.r:first-of-type{border:0}
+.bar{height:6px;border-radius:3px;margin-top:6px;background:var(--bd);position:relative}
+.bar i{position:absolute;top:0;height:6px;border-radius:3px}
+.p{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+small{color:var(--mu);line-height:1.8}
+</style></head><body>
+<div class="c" id="main"><h2>در حال بارگذاری…</h2></div>
+<div class="c" id="rs" hidden><h2>دلیل‌ها</h2><div id="rl"></div></div>
+<div class="c" id="hs" hidden><h2>سابقه‌ی این سیگنال</h2><div id="hi"></div></div>
+<small id="dc"></small>
+<script>
+const nf=n=>Math.round(n).toLocaleString("fa-IR"),cl=s=>s==="صعودی"?"var(--up)":s==="نزولی"?"var(--dn)":"var(--ne)";
+const $=id=>document.getElementById(id),el=(t,x,s)=>{const e=document.createElement(t);if(x)e.textContent=x;if(s)e.style.cssText=s;return e};
+async function load(){
+ let d;try{d=await (await fetch("signal.json?t="+Date.now())).json()}catch(e){$("main").replaceChildren(el("h2","خطا در اتصال به سرور"));return}
+ const m=$("main");m.replaceChildren();
+ if(d.error){m.append(el("h2",d.error));return}
+ m.append(el("h2","سیگنال "+new Date(d.date).toLocaleDateString("fa-IR")),el("div",d.signal,"").appendChild(document.createTextNode("")).parentNode);
+ m.lastChild.className="sig";m.lastChild.style.color=cl(d.signal);
+ m.append(el("div","امتیاز کل: "+d.score.toLocaleString("fa-IR")+" (از ۱- تا ۱+)").appendChild(document.createTextNode("")).parentNode);m.lastChild.className="sc";
+ for(const[k,l]of[["gold18","طلای ۱۸ (گرم)"],["coin","سکه امامی"],["usd","دلار آزاد"]]){const p=el("div");p.className="p";p.append(el("span",l),el("b",nf(d.prices[k])+" تومان"));m.append(p)}
+ const rl=$("rl");rl.replaceChildren();
+ for(const r of d.reasons){const w=el("div");w.className="r";w.append(el("div",r.text));
+  const b=el("div");b.className="bar";const pc=Math.min(Math.abs(r.impact)/0.25*50,50);
+  const i=el("i","",`background:${r.impact>=0?"var(--up)":"var(--dn)"};width:${pc}%;${r.impact>=0?"right:50%":"left:"+(50-pc)+"%"}`);b.append(i);w.append(b);rl.append(w)}
+ $("rs").hidden=false;
+ const h=d.history,hi=$("hi");hi.replaceChildren();
+ if(h&&h.signals){hi.append(el("div",`در ${d.days.toLocaleString("fa-IR")} روز داده، ${h.signals.toLocaleString("fa-IR")} بار سیگنال «${d.signal}» داده شده و ${h.hit_rate_pct.toLocaleString("fa-IR")}٪ مواقع بعد از ${(5).toLocaleString("fa-IR")} روز درست بوده.`),
+  el("small","مبنا: در کل بازه، قیمت "+d.backtest.base_up_rate.toLocaleString("fa-IR")+"٪ مواقع بعد از ۵ روز بالاتر بوده."))}else hi.append(el("div","سابقه‌ای برای این سیگنال نیست."));
+ $("hs").hidden=false;$("dc").textContent=d.disclaimer;
+}
+load();setInterval(load,300000);
+</script></body></html>

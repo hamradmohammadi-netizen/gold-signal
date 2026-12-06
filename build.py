@@ -1,0 +1,21 @@
+"""از data/data.csv سیگنال می‌سازد و در docs/signal.json می‌نویسد."""
+import json, os
+from datetime import datetime, timezone
+import pandas as pd
+import engine
+
+CSV = os.environ.get("DATA_FILE", "data/data.csv")
+OUT = os.environ.get("OUT_FILE", "docs/signal.json")
+df = pd.read_csv(CSV, parse_dates=["date"]) if os.path.exists(CSV) else pd.DataFrame()
+if len(df) < 60:
+    res = {"error": f"داده کافی نیست: {len(df)} روز از حداقل ۶۰ روز", "days": len(df)}
+else:
+    df = df.sort_values("date").set_index("date")
+    bt = engine.backtest(df)
+    last = df.iloc[-1]
+    res = {**engine.latest_signal(df, bt), "backtest": bt, "days": len(df),
+           "prices": {k: float(last[k]) for k in ("gold18", "coin", "usd")}}
+res["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+with open(OUT, "w", encoding="utf-8") as f:
+    json.dump(res, f, ensure_ascii=False, indent=1, default=str)
+print("wrote", OUT, res.get("signal") or res.get("error"))
