@@ -1,7 +1,7 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "signal": "نزولی",
- "score": -0.16,
+ "score": -0.15,
  "reasons": [
   {
    "factor": "rsi",
@@ -15,7 +15,7 @@
   },
   {
    "factor": "trend",
-   "impact": 0.093,
+   "impact": 0.095,
    "text": "میانگین ۲۰روزه 1.4٪ بالاتر از میانگین ۵۰روزه"
   },
   {
@@ -25,31 +25,31 @@
   },
   {
    "factor": "bubble",
-   "impact": 0.007,
-   "text": "حباب سکه 3.5٪ است (-0.1 نسبت به میانگین ۹۰روزه)"
+   "impact": 0.008,
+   "text": "حباب سکه 3.5٪ است (-0.2 نسبت به میانگین ۹۰روزه)"
   }
  ],
  "history": {
-  "signals": 15,
-  "hit_rate_pct": 46.7,
-  "avg_fwd_return_pct": 1.92
+  "signals": 16,
+  "hit_rate_pct": 50.0,
+  "avg_fwd_return_pct": 1.69
  },
  "disclaimer": "این خروجی توصیه‌ی مالی نیست و تضمینی برای درست‌بودن ندارد.",
  "backtest": {
-  "n_days": 54,
-  "base_up_rate": 40.7,
+  "n_days": 55,
+  "base_up_rate": 40.0,
   "صعودی": {
    "signals": 3,
    "hit_rate_pct": 66.7,
    "avg_fwd_return_pct": 0.36
   },
   "نزولی": {
-   "signals": 15,
-   "hit_rate_pct": 46.7,
-   "avg_fwd_return_pct": 1.92
+   "signals": 16,
+   "hit_rate_pct": 50.0,
+   "avg_fwd_return_pct": 1.69
   }
  },
- "days": 108,
+ "days": 109,
  "prices": {
   "gold18": 25140800.0,
   "coin": 253975000.0,
@@ -57,6 +57,6 @@
  },
  "action": "زمان فروش",
  "reliability": "کم",
- "reliability_note": "بک‌تست فقط روی 54 روز است و سیگنال‌ها هنوز بهتر از شانس ثابت نشده‌اند.",
- "generated_at": "2026-12-17T17:36+00:00"
+ "reliability_note": "بک‌تست فقط روی 55 روز است و سیگنال‌ها هنوز بهتر از شانس ثابت نشده‌اند.",
+ "generated_at": "2026-12-17T21:45+00:00"
 }
